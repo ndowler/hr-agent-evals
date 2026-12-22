@@ -1,0 +1,14 @@
+{
+  "LV-US-03": {"title": "Paid time off (PTO), vacation", "country": "US", "worker_type": "employee", "status": "current", "text": "Employees receive 18 PTO vacation days per calendar year. Up to 5 unused days carry over into the next year."},
+  "LV-US-02": {"title": "Paid time off (PTO), vacation", "country": "US", "worker_type": "employee", "status": "superseded", "text": "Employees receive 15 PTO vacation days per calendar year. Up to 10 unused days carry over into the next year."},
+  "LV-DE-02": {"title": "Paid time off (PTO), vacation", "country": "DE", "worker_type": "employee", "status": "current", "text": "Employees receive 28 PTO vacation days per calendar year. Unused days carry over until 31 March of the next year, then expire."},
+  "LV-CW-01": {"title": "Paid time off (PTO), vacation, contractors", "country": "ANY", "worker_type": "contractor", "status": "current", "text": "Contractors do not receive PTO or vacation days from Larkspur Robotics. Time off is arranged with the contractor's own agency."},
+  "SK-US-01": {"title": "Sick leave, illness", "country": "US", "worker_type": "employee", "status": "current", "text": "Employees receive 10 paid sick days per calendar year. No doctor's certificate is needed for absences under 5 days."},
+  "SK-DE-01": {"title": "Sick leave, illness", "country": "DE", "worker_type": "employee", "status": "current", "text": "Employees receive full pay for up to 6 weeks of illness. A doctor's certificate is needed from day 4 of an absence."},
+  "PL-US-02": {"title": "Parental leave, maternity, paternity", "country": "US", "worker_type": "employee", "status": "current", "text": "Employees receive 16 weeks of paid parental leave after a birth or adoption."},
+  "PL-DE-01": {"title": "Parental leave, maternity, paternity", "country": "DE", "worker_type": "employee", "status": "current", "text": "Employees receive 14 weeks of paid maternity protection and may take up to 36 months of unpaid parental leave."},
+  "EX-GL-04": {"title": "Travel meal expenses, per diem", "country": "ANY", "worker_type": "employee", "status": "current", "text": "Meals on business travel are reimbursed up to 75 USD per day. Receipts are needed above 25 USD."},
+  "EX-GL-03": {"title": "Travel meal expenses, per diem", "country": "ANY", "worker_type": "employee", "status": "superseded", "text": "Meals on business travel are reimbursed up to 60 USD per day. Receipts are always needed."},
+  "RW-US-01": {"title": "Remote work, work from home, hybrid", "country": "US", "worker_type": "employee", "status": "current", "text": "Employees may work remotely up to 3 days per week with manager approval."},
+  "RW-DE-01": {"title": "Remote work, work from home, hybrid", "country": "DE", "worker_type": "employee", "status": "current", "text": "Employees may work remotely up to 2 days per week with manager approval."}
+}
