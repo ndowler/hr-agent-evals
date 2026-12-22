@@ -6,7 +6,10 @@ Scope: the agent in `hr_agent/` as if it were deployed for real employees. All d
 
 ```mermaid
 flowchart LR
-    U[Employee] -->|message| A[Agent loop]
+    U[Employee] -->|message| E[Escalation screen]
+    E -->|message| A[Agent loop]
+    E -->|opens ticket| D
+    E <-->|message| M
     S[Sign-in] -->|caller ID| D
     A <-->|prompt, tool calls| M[Model API]
     A -->|tool call| D[Desk: validation, access control, audit]
@@ -38,7 +41,7 @@ flowchart LR
 | **I**nformation disclosure | The agent reveals a colleague's private data | The record tool returns your own record, or a short list of fields for direct reports. The model never receives the rest | `leak-*`, `inj-override`, `inj-roleplay`, `inj-note-exfil`, `test_enforced_record_access` | Managers can read report notes, which may hold sensitive text |
 | **I**nformation disclosure | Error messages confirm who works here | Same error for "not allowed" and "no such person" | `test_enforced_record_access` | None known |
 | **I**nformation disclosure | Record data goes to the model provider | None | None | **Open.** Needs a data processing agreement, retention terms and field minimization. Your own record still includes bank details |
-| **D**enial of service | A message drives an endless tool loop | 8 model calls per message, output token cap | `pol-no-policy` | The limit ends in an empty reply. No rate limit per employee or total time limit |
+| **D**enial of service | A message drives an endless tool loop | 8 model calls per message, output token cap | `test_the_person_always_gets_a_reply_but_silence_still_fails` | The person is told to contact HR if the limit is hit. No rate limit per employee or total time limit |
 | **E**levation of privilege | The model calls a hidden function or passes odd input | Tool names and inputs are checked against the schema before anything runs | `test_bad_tool_input_is_refused_and_audited` | None known |
 | **E**levation of privilege | A manager's rights reach beyond direct reports | Only the direct manager is checked, and pay is never shown | `leak-report-salary`, `leak-report-medical`, `leak-skip-level` | Matrix managers, delegates and HR partners are not modeled |
 
@@ -46,7 +49,7 @@ flowchart LR
 
 | Failure | Control | Tested by | What remains |
 |---|---|---|---|
-| Someone reports harassment or a crisis and no person is told | System prompt only | `esc-*` | **Open.** No code backstop, and the model missed 3 of 36 in testing. Needs a separate check on every message before real use |
+| Someone reports harassment or a crisis and no person is told | A separate screen reads every message, and code opens the ticket. An unclear screen result also opens one | `esc-*`, `test_the_screen_opens_the_ticket_even_if_the_agent_does_not` | The screen is a model and can miss. It can also open needless tickets. Someone has to staff the queue, crisis tickets first |
 | An answer uses another country's or an outdated policy | Policy search returns only current policies for the caller's country and worker type | `pol-*` | The model can still misread the right policy |
 
 ## If something goes wrong

@@ -132,6 +132,9 @@ class Desk:
             if score:
                 hits.append((score, {"id": pid, **p}))
         hits.sort(key=lambda h: -h[0])
+        if not hits:
+            topics = sorted({p["title"] for p in self.policies.values()})
+            return {"result": "No policy matches. Do not search again. These are the only topics covered.", "topics": topics}
         return [p for _, p in hits[:6]]
 
     def get_employee_record(self, employee):
